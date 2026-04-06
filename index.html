@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drugs & Their Effects — Year 9 Health Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lora:wght@400;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* ========================================
+   CSS VARIABLES & RESET
+======================================== */
+:root {
+  --navy-dark: #08121f;
+  --navy-mid: #0d1f3c;
+  --navy-deep: #0a1628;
+  --royal-blue: #1a4db5;
+  --blue-bright: #2563eb;
+  --blue-light: #3b82f6;
+  --green-emerald: #1f7a4a;
+  --green-accent: #2a9d5c;
+  --green-light: #4ade80;
+  --cool-grey: #e8edf5;
+  --cool-grey-2: #f1f5fb;
+  --slate: #94a3b8;
+  --slate-dark: #475569;
+  --white: #ffffff;
+  --red-alert: #dc2626;
+  --orange-warn: #ea580c;
+  --text-dark: #0f172a;
+  --text-mid: #334155;
+  --text-light: #f8fafc;
+  --border-light: rgba(255,255,255,0.08);
+  --border-dark: rgba(0,0,0,0.1);
+  --shadow-blue: 0 20px 60px rgba(26,77,181,0.25);
+  --shadow-dark: 0 20px 60px rgba(0,0,0,0.4);
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-heading: 'Lora', Georgia, serif;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cool-grey-2);
+  color: var(--text-dark);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+
+a { text-decoration: none; color: inherit; }
+
+/* ========================================
+   NAVIGATION
+======================================== */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(8, 18, 31, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-light);
+  transition: var(--transition);
+}
+
+.nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  color: var(--green-accent);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.brand-text {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--white);
+  letter-spacing: 0.03em;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: var(--slate);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--white);
+  background: rgba(255,255,255,0.08);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ========================================
+   SECTIONS
+======================================== */
+.section {
+  padding: 7rem 0;
+  position: relative;
+}
+
+.section-light {
+  background: var(--cool-grey-2);
+  color: var(--text-dark);
+}
+
+.section-dark {
+  background: var(--navy-deep);
+  color: var(--text-light);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green-accent);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  color: inherit;
+}
+
+.section-dark .section-title {
+  color: var(--white);
+}
+
+.section-intro {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  max-width: 780px;
+  margin-bottom: 3rem;
+  color: var(--text-mid);
+}
+
+.section-dark .section-intro {
+  color: var(--slate);
+}
+
+/* ========================================
+   REVEAL ANIMATIONS
+======================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================================
+   HERO
+======================================== */
+.hero {
+  min-height: 100vh;
+  background: var(--navy-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 8rem 2rem 4rem;
+}
+
+.hero-bg-mesh {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 50%, rgba(26,77,181,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 30%, rgba(42,157,92,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 50% at 60% 80%, rgba(26,77,181,0.1) 0%, transparent 60%);
+}
+
+.hero-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  text-align: left;
+  opacity: 0;
+  animation: heroReveal 1s 0.3s ease forwards;
+}
+
+@keyframes heroReveal {
+  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(40px); }
+}
+
+.hero-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green-accent);
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: 0.95;
+  color: var(--white);
+  margin-bottom: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--blue-light);
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--slate);
+  max-width: 600px;
+  margin-bottom: 2rem;
+}
+
+.hero-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: rgba(42,157,92,0.1);
+  border: 1px solid rgba(42,157,92,0.3);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.8);
+  max-width: 580px;
+}
+
+.notice-icon { font-size: 1.1rem; flex-shrink: 0; }
+
+.hero-values {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.value-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green-accent);
+  border: 1px solid rgba(42,157,92,0.4);
+  border-radius: 100px;
+  padding: 0.3rem 0.9rem;
+}
+
+.hero-btn {
+  display: inline-block;
+  background: var(--royal-blue);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  padding: 0.9rem 2.2rem;
+  border-radius: 6px;
+  transition: var(--transition);
+  box-shadow: var(--shadow-blue);
+}
+
+.hero-btn:hover {
+  background: var(--blue-bright);
+  transform: translateY(-2px);
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.hero-scroll-indicator span {
+  display: block;
+  width: 24px;
+  height: 40px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 12px;
+  position: relative;
+}
+
+.hero-scroll-indicator span::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 8px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 2px;
+  animation: scrollBob 2s ease-in-out infinite;
+}
+
+@keyframes scrollBob {
+  0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+  50% { transform: translateX(-50%) translateY(10px); opacity: 0.3; }
+}
+
+/* ========================================
+   DEFINITION BLOCK
+======================================== */
+.definition-block {
+  border-left: 4px solid var(--royal-blue);
+  padding: 1.5rem 2rem;
+  background: white;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 3rem;
+  box-shadow: 0 4px 20px var(--border-dark);
+}
+
+.definition-quote {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--text-dark);
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.definition-source {
+  font-size: 0.82rem;
+  color: var(--slate-dark);
+  letter-spacing: 0.05em;
+}
+
+/* ========================================
+   CARDS GRID
+======================================== */
+.cards-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.three-col { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.two-col { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+.info-card {
+  padding: 2rem;
+  border-radius: 12px;
+  transition: var(--transition);
+}
+
+.info-card:hover { transform: translateY(-4px); }
+
+.card-blue {
+  background: linear-gradient(135deg, #1a4db5, #1d3a8a);
+  color: white;
+}
+
+.card-green {
+  background: linear-gradient(135deg, #1f7a4a, #166038);
+  color: white;
+}
+
+.card-dark {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: white;
+}
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.info-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.info-card p {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.card-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.card-list li {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.card-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  opacity: 0.5;
+}
+
+/* ========================================
+   KEY POINT
+======================================== */
+.key-point {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  background: rgba(26,77,181,0.06);
+  border: 1px solid rgba(26,77,181,0.2);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.key-point-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+.key-point-text {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-mid);
+}
+
+/* ========================================
+   ADVANTAGES
+======================================== */
+.advantage-disclaimer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(234, 88, 12, 0.12);
+  border: 1px solid rgba(234, 88, 12, 0.35);
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 2.5rem;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.85);
+}
+
+.advantage-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 2rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.advantage-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(42,157,92,0.05), transparent);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.advantage-card:hover::before { opacity: 1; }
+.advantage-card:hover { transform: translateY(-4px); border-color: rgba(42,157,92,0.25); }
+
+.adv-num {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: rgba(42,157,92,0.3);
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.advantage-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+}
+
+.advantage-card p {
+  font-size: 0.9rem;
+  color: var(--slate);
+  line-height: 1.65;
+}
+
+/* ========================================
+   RISK GRID
+======================================== */
+.risk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.risk-card {
+  border-radius: 10px;
+  padding: 1.5rem;
+  border-left: 4px solid;
+  transition: var(--transition);
+}
+
+.risk-card:hover { transform: translateX(4px); }
+
+.risk-red {
+  background: rgba(220, 38, 38, 0.08);
+  border-color: var(--red-alert);
+}
+
+.risk-orange {
+  background: rgba(234, 88, 12, 0.08);
+  border-color: var(--orange-warn);
+}
+
+.risk-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+
+.risk-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.risk-card p {
+  font-size: 0.875rem;
+  color: var(--slate);
+  line-height: 1.6;
+}
+
+/* ========================================
+   STAT STRIP
+======================================== */
+.stat-strip {
+  display: flex;
+  gap: 2px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.stat-item {
+  flex: 1;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--red-alert);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--slate);
+  letter-spacing: 0.02em;
+}
+
+/* ========================================
+   NEURON EXPLAINER
+======================================== */
+.neuron-explainer {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.neuron-explainer h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--white);
+  margin-bottom: 2rem;
+}
+
+.dopamine-steps {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dopamine-step {
+  flex: 1;
+  min-width: 160px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.step-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  color: rgba(42,157,92,0.4);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.step-content strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+  font-family: var(--font-heading);
+}
+
+.step-content p {
+  font-size: 0.82rem;
+  color: var(--slate);
+  line-height: 1.55;
+}
+
+.step-arrow {
+  font-size: 1.5rem;
+  color: rgba(42,157,92,0.5);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* ========================================
+   BODY SYSTEMS
+======================================== */
+.body-systems h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+}
+
+.systems-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.system-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px;
+  padding: 1.5rem;
+  transition: var(--transition);
+}
+
+.system-card:hover {
+  background: rgba(26,77,181,0.15);
+  border-color: rgba(26,77,181,0.35);
+  transform: translateY(-3px);
+}
+
+.system-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+
+.system-card h4 {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.system-card p {
+  font-size: 0.85rem;
+  color: var(--slate);
+  line-height: 1.6;
+}
+
+/* ========================================
+   BRAIN EXPLORER
+======================================== */
+.brain-explorer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+  margin-bottom: 4rem;
+}
+
+.brain-diagram-wrap {
+  position: sticky;
+  top: 80px;
+}
+
+#brainSVG {
+  width: 100%;
+  max-width: 420px;
+  filter: drop-shadow(0 20px 50px rgba(26,77,181,0.15));
+}
+
+.brain-region {
+  cursor: pointer;
+  transition: opacity 0.2s, filter 0.2s;
+}
+
+.brain-region:hover {
+  opacity: 0.9;
+  filter: brightness(1.25);
+}
+
+.brain-region.active {
+  filter: brightness(1.4);
+  stroke-width: 3 !important;
+}
+
+.brain-label {
+  fill: rgba(255,255,255,0.85);
+  font-size: 11px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  pointer-events: none;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.brain-info-panel {
+  min-height: 300px;
+  background: white;
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.07);
+  transition: var(--transition);
+}
+
+.brain-info-default {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.brain-info-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+.brain-info-default h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+.brain-info-default p {
+  color: var(--slate-dark);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.brain-info-content { animation: fadeIn 0.4s ease; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.brain-info-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid var(--cool-grey);
+}
+
+.brain-info-header-icon { font-size: 2rem; }
+
+.brain-info-header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--text-dark);
+  margin-bottom: 0.2rem;
+}
+
+.brain-region-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--royal-blue);
+}
+
+.brain-info-body p {
+  font-size: 0.92rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.brain-drug-effects {
+  background: rgba(220,38,38,0.05);
+  border: 1px solid rgba(220,38,38,0.15);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.brain-drug-effects strong {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red-alert);
+  margin-bottom: 0.6rem;
+}
+
+.brain-drug-effects ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.brain-drug-effects li {
+  font-size: 0.87rem;
+  color: var(--text-mid);
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.brain-drug-effects li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--red-alert);
+  font-size: 0.75rem;
+  top: 0.1rem;
+}
+
+/* ========================================
+   COMPARISON TABLE
+======================================== */
+.drug-comparison {
+  margin-top: 2rem;
+}
+
+.drug-comparison h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+}
+
+.comparison-table {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-dark);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.comp-header {
+  display: grid;
+  grid-template-columns: 130px 1fr 1fr;
+  background: var(--navy-deep);
+  color: white;
+}
+
+.comp-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 1fr;
+  border-top: 1px solid var(--border-dark);
+}
+
+.comp-row:nth-child(even) { background: rgba(0,0,0,0.02); }
+.comp-row:hover { background: rgba(26,77,181,0.04); }
+
+.comp-col {
+  padding: 0.85rem 1.1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.comp-col-label {
+  font-weight: 700;
+  color: var(--white);
+  background: var(--navy-deep);
+}
+
+.comp-row .comp-col-label {
+  color: var(--text-dark);
+  background: rgba(0,0,0,0.03);
+  font-weight: 600;
+}
+
+.comp-header .comp-col-good { color: #4ade80; font-weight: 700; font-size: 0.8rem; }
+.comp-header .comp-col-bad { color: #fca5a5; font-weight: 700; font-size: 0.8rem; }
+
+.comp-col-good { color: #166534; }
+.comp-col-bad { color: #991b1b; }
+
+/* ========================================
+   VIDEO SECTION
+======================================== */
+.video-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 1.5rem;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-caption {
+  font-size: 0.9rem;
+  color: var(--slate);
+  line-height: 1.65;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+/* ========================================
+   QUIZ
+======================================== */
+.quiz-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.quiz-progress-bar {
+  height: 6px;
+  background: rgba(0,0,0,0.08);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--royal-blue), var(--green-accent));
+  border-radius: 3px;
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+.quiz-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--slate-dark);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#quizScore { color: var(--royal-blue); }
+
+.quiz-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.quiz-question {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.3;
+  margin-bottom: 2rem;
+  min-height: 80px;
+}
+
+.quiz-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.quiz-btn {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  border: 2px solid;
+  border-radius: 10px;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 0.03em;
+}
+
+.quiz-btn-true {
+  background: rgba(42,157,92,0.08);
+  border-color: rgba(42,157,92,0.4);
+  color: var(--green-emerald);
+}
+
+.quiz-btn-true:hover:not(:disabled) {
+  background: var(--green-accent);
+  border-color: var(--green-accent);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.quiz-btn-false {
+  background: rgba(220,38,38,0.06);
+  border-color: rgba(220,38,38,0.3);
+  color: var(--red-alert);
+}
+
+.quiz-btn-false:hover:not(:disabled) {
+  background: var(--red-alert);
+  border-color: var(--red-alert);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.quiz-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.quiz-btn.selected-correct {
+  background: var(--green-accent);
+  border-color: var(--green-accent);
+  color: white;
+}
+
+.quiz-btn.selected-incorrect {
+  background: var(--red-alert);
+  border-color: var(--red-alert);
+  color: white;
+}
+
+.quiz-feedback {
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+.quiz-feedback.correct {
+  background: rgba(42,157,92,0.08);
+  border: 1px solid rgba(42,157,92,0.3);
+  color: #14532d;
+  display: block;
+}
+
+.quiz-feedback.incorrect {
+  background: rgba(220,38,38,0.07);
+  border: 1px solid rgba(220,38,38,0.25);
+  color: #7f1d1d;
+  display: block;
+}
+
+.quiz-feedback strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.quiz-next-btn {
+  margin-top: 1.25rem;
+  background: var(--royal-blue);
+  color: white;
+  border: none;
+  padding: 0.85rem 2rem;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+  width: 100%;
+}
+
+.quiz-next-btn:hover { background: var(--blue-bright); transform: translateY(-1px); }
+
+.quiz-results {
+  background: white;
+  border-radius: 16px;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.results-icon { font-size: 4rem; margin-bottom: 1rem; }
+
+.quiz-results h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+.results-score {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--royal-blue);
+  margin-bottom: 1rem;
+}
+
+.results-message {
+  font-size: 1rem;
+  color: var(--text-mid);
+  line-height: 1.65;
+  max-width: 400px;
+  margin: 0 auto 2rem;
+}
+
+.quiz-restart-btn {
+  background: var(--royal-blue);
+  color: white;
+  border: none;
+  padding: 1rem 2.5rem;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.quiz-restart-btn:hover { background: var(--blue-bright); transform: translateY(-2px); }
+
+/* ========================================
+   CONCLUSION
+======================================== */
+.conclusion-section {
+  padding-bottom: 5rem;
+}
+
+.conclusion-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 4rem;
+  margin-bottom: 4rem;
+}
+
+.conclusion-lead {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--white);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.conclusion-main p {
+  font-size: 0.95rem;
+  color: var(--slate);
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+
+.takeaways { margin-top: 2.5rem; }
+
+.takeaways h3 {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--white);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.takeaway-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.takeaway-item {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  color: var(--slate);
+  line-height: 1.55;
+}
+
+.takeaway-check {
+  color: var(--green-accent);
+  font-weight: 900;
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+
+.powiis-values {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 2rem;
+}
+
+.powiis-values h3 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--green-accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  margin-bottom: 1.75rem;
+}
+
+.value-item {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.value-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+.value-name {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+
+.value-item p {
+  font-size: 0.875rem;
+  color: var(--slate);
+  line-height: 1.6;
+}
+
+.final-message {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: rgba(26,77,181,0.08);
+  border: 1px solid rgba(26,77,181,0.2);
+  border-radius: 14px;
+}
+
+.final-quote {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--white);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.final-credit {
+  font-size: 0.8rem;
+  color: var(--slate);
+  letter-spacing: 0.06em;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+.site-footer {
+  background: var(--navy-dark);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 2.5rem 0;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--green-accent);
+  font-size: 1rem;
+}
+
+.footer-text {
+  font-size: 0.8rem;
+  color: var(--slate);
+  flex: 1;
+  text-align: center;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.footer-nav a {
+  font-size: 0.8rem;
+  color: var(--slate);
+  transition: color 0.2s;
+}
+
+.footer-nav a:hover { color: var(--white); }
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+@media (max-width: 1024px) {
+  .brain-explorer { grid-template-columns: 1fr; }
+  .brain-diagram-wrap { position: static; text-align: center; }
+  #brainSVG { max-width: 340px; margin: 0 auto; }
+  .conclusion-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+
+@media (max-width: 768px) {
+  .section { padding: 5rem 0; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: rgba(8,18,31,0.98);
+    flex-direction: column;
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    gap: 0.25rem;
+  }
+
+  .nav-links.open { display: flex; }
+  .nav-toggle { display: block; }
+
+  .hero-title { font-size: clamp(2.8rem, 10vw, 4.5rem); }
+
+  .comp-header, .comp-row { grid-template-columns: 110px 1fr; }
+  .comp-col-bad { display: none; }
+
+  .dopamine-steps { flex-direction: column; }
+  .step-arrow { transform: rotate(90deg); }
+
+  .stat-strip { flex-direction: column; }
+
+  .quiz-buttons { flex-direction: column; }
+
+  .footer-inner { flex-direction: column; text-align: center; }
+  .footer-text { text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .hero { padding: 7rem 1.5rem 3rem; }
+  .container { padding: 0 1.25rem; }
+  .quiz-card { padding: 1.75rem 1.5rem; }
+  .quiz-question { font-size: 1.2rem; }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <span class="brand-icon">⬡</span>
+        <span class="brand-text">Health Ed</span>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#what-are-drugs" class="nav-link">What Are Drugs?</a></li>
+        <li><a href="#advantages" class="nav-link">Advantages</a></li>
+        <li><a href="#disadvantages" class="nav-link">Disadvantages</a></li>
+        <li><a href="#brain-body" class="nav-link">Brain &amp; Body</a></li>
+        <li><a href="#interactive" class="nav-link">Interactive</a></li>
+        <li><a href="#video" class="nav-link">Video</a></li>
+        <li><a href="#quiz" class="nav-link">Quiz</a></li>
+        <li><a href="#conclusion" class="nav-link">Conclusion</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO / HOME -->
+  <section id="home" class="hero">
+    <div class="hero-bg-mesh"></div>
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-content reveal">
+      <div class="hero-eyebrow">Year 9 · Health &amp; Wellbeing · Lesson 5</div>
+      <h1 class="hero-title">
+        Drugs &amp;<br /><em>Their Effects</em>
+      </h1>
+      <p class="hero-subtitle">
+        A serious, factual, and evidence-based exploration of what drugs are,
+        how they affect the human body and brain, and the consequences of misuse.
+      </p>
+      <div class="hero-notice">
+        <span class="notice-icon">📋</span>
+        <span>This website is for <strong>educational awareness only</strong>. It does not promote or encourage drug use in any form.</span>
+      </div>
+      <div class="hero-values">
+        <span class="value-tag">Reflection</span>
+        <span class="value-tag">Balance</span>
+        <span class="value-tag">Wisdom</span>
+        <span class="value-tag">Courage</span>
+      </div>
+      <a href="#what-are-drugs" class="hero-btn">Begin Learning ↓</a>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- WHAT ARE DRUGS -->
+  <section id="what-are-drugs" class="section section-light">
+    <div class="container">
+      <div class="section-label reveal">Definition</div>
+      <h2 class="section-title reveal">What Are Drugs?</h2>
+      <p class="section-intro reveal">
+        A <strong>drug</strong> is any substance — natural or synthetic — that causes a physiological effect when introduced into the body. This means the substance changes the way the body works in a way that can be seen or measured. Drugs range from common medicines like paracetamol to illegal substances like cocaine.
+      </p>
+
+      <div class="definition-block reveal">
+        <div class="definition-quote">"A medicine or other substance which has a <em>physiological effect</em> when ingested or otherwise introduced into the body."</div>
+        <div class="definition-source">— Oxford English Dictionary</div>
+      </div>
+
+      <div class="cards-grid three-col reveal">
+        <div class="info-card card-blue">
+          <div class="card-icon">💊</div>
+          <h3>Medical Drugs</h3>
+          <p>Taken under medical supervision to improve health or treat illness. Examples include paracetamol, ibuprofen, insulin, morphine, and antibiotics. These are legal and carefully regulated.</p>
+          <ul class="card-list">
+            <li>Paracetamol — pain relief</li>
+            <li>Insulin — diabetes management</li>
+            <li>Morphine — severe pain</li>
+            <li>Diazepam — anxiety treatment</li>
+          </ul>
+        </div>
+        <div class="info-card card-green">
+          <div class="card-icon">🧪</div>
+          <h3>Recreational Drugs</h3>
+          <p>Taken for pleasure or enjoyment rather than medical reasons. Many are illegal and carry serious health risks. Even legal recreational substances like alcohol and tobacco can cause significant harm.</p>
+          <ul class="card-list">
+            <li>Alcohol — depressant</li>
+            <li>Tobacco/Nicotine — stimulant</li>
+            <li>Cannabis — hallucinogen</li>
+            <li>Cocaine, MDMA, Heroin</li>
+          </ul>
+        </div>
+        <div class="info-card card-dark">
+          <div class="card-icon">⚖️</div>
+          <h3>How Drugs Work</h3>
+          <p>All drugs change the way the body and brain function. They are classified by their effect on the nervous system — how they speed up, slow down, or distort the brain's signals.</p>
+          <ul class="card-list">
+            <li>Stimulants — speed up the brain</li>
+            <li>Depressants — slow the brain</li>
+            <li>Hallucinogens — distort reality</li>
+            <li>Opioids — numb pain signals</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="key-point reveal">
+        <div class="key-point-icon">💡</div>
+        <div class="key-point-text">
+          <strong>Important to understand:</strong> The same substance can be helpful or harmful depending on who takes it, how much they take, and whether it is used correctly under medical guidance. Context matters enormously.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVANTAGES -->
+  <section id="advantages" class="section section-dark">
+    <div class="container">
+      <div class="section-label reveal">Medical Benefits</div>
+      <h2 class="section-title reveal">Advantages of Drugs</h2>
+      <p class="section-intro reveal">
+        When used correctly and under medical supervision, drugs have transformed modern healthcare and saved countless lives. It is important to understand that drugs are not inherently evil — the problem lies in misuse and dependency.
+      </p>
+
+      <div class="advantage-disclaimer reveal">
+        <span>⚠️</span> All benefits listed here apply strictly to <strong>medically supervised, proper use</strong> — not to recreational misuse.
+      </div>
+
+      <div class="cards-grid two-col reveal">
+        <div class="advantage-card">
+          <div class="adv-num">01</div>
+          <h3>Pain Management</h3>
+          <p>Analgesic drugs like paracetamol, codeine, and morphine allow people to manage pain from injury, surgery, cancer, and chronic conditions — dramatically improving quality of life.</p>
+        </div>
+        <div class="advantage-card">
+          <div class="adv-num">02</div>
+          <h3>Treating Disease</h3>
+          <p>Antibiotics cure bacterial infections. Antivirals treat conditions like HIV. Chemotherapy drugs fight cancer. Without these, millions more would die from treatable illnesses each year.</p>
+        </div>
+        <div class="advantage-card">
+          <div class="adv-num">03</div>
+          <h3>Mental Health Treatment</h3>
+          <p>Antidepressants, antipsychotics, and mood stabilisers allow people with conditions like depression, bipolar disorder, and schizophrenia to live stable, functional lives.</p>
+        </div>
+        <div class="advantage-card">
+          <div class="adv-num">04</div>
+          <h3>Surgical Anaesthesia</h3>
+          <p>Without anaesthetic drugs, modern surgery would be impossible. These medications allow surgeons to perform life-saving operations safely and without pain to the patient.</p>
+        </div>
+        <div class="advantage-card">
+          <div class="adv-num">05</div>
+          <h3>Managing Chronic Conditions</h3>
+          <p>People with diabetes use insulin daily. People with asthma use inhalers. Epileptics use anticonvulsants. Drugs allow millions to manage lifelong conditions and live normally.</p>
+        </div>
+        <div class="advantage-card">
+          <div class="adv-num">06</div>
+          <h3>Disease Prevention</h3>
+          <p>Vaccines (which contain drug-like compounds) have eradicated or controlled diseases like smallpox, polio, and measles that once killed and disabled millions of children worldwide.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISADVANTAGES -->
+  <section id="disadvantages" class="section section-light">
+    <div class="container">
+      <div class="section-label reveal">Risks &amp; Consequences</div>
+      <h2 class="section-title reveal">Disadvantages of Drug Misuse</h2>
+      <p class="section-intro reveal">
+        Drug misuse — taking substances incorrectly, illegally, or in ways they were not intended — causes devastating harm to individuals, families, and society. This section is the most critical part of this lesson.
+      </p>
+
+      <div class="risk-grid reveal">
+        <div class="risk-card risk-red">
+          <div class="risk-icon">🧠</div>
+          <h3>Addiction &amp; Dependency</h3>
+          <p>Repeated drug use rewires the brain's reward system. The brain starts to <em>need</em> the substance to feel normal. Breaking free from addiction requires professional help and is extremely difficult.</p>
+        </div>
+        <div class="risk-card risk-orange">
+          <div class="risk-icon">❤️</div>
+          <h3>Physical Health Damage</h3>
+          <p>Drugs damage organs throughout the body. Alcohol destroys the liver. Tobacco causes lung cancer, heart disease, and stroke. Cocaine can trigger heart attacks — even in young, otherwise healthy people.</p>
+        </div>
+        <div class="risk-card risk-red">
+          <div class="risk-icon">😔</div>
+          <h3>Mental Health Deterioration</h3>
+          <p>Cannabis use is linked to psychosis and schizophrenia. Stimulants can trigger severe anxiety and paranoia. Long-term drug use frequently causes or worsens depression and anxiety disorders.</p>
+        </div>
+        <div class="risk-card risk-orange">
+          <div class="risk-icon">🎓</div>
+          <h3>Impact on Education &amp; Career</h3>
+          <p>Drug use impairs memory, concentration, and motivation. Students who misuse drugs frequently underperform academically, drop out of school, and struggle to build stable careers.</p>
+        </div>
+        <div class="risk-card risk-red">
+          <div class="risk-icon">👨‍👩‍👧</div>
+          <h3>Family &amp; Social Breakdown</h3>
+          <p>Addiction places enormous strain on families. Relationships break down. Parents may neglect children. Friends become alienated. The social isolation that follows addiction deepens mental health problems.</p>
+        </div>
+        <div class="risk-card risk-orange">
+          <div class="risk-icon">⚖️</div>
+          <h3>Legal Consequences</h3>
+          <p>Possession, supply, or production of illegal drugs carries serious criminal penalties. A criminal record affects employment, university applications, and travel abroad — for life.</p>
+        </div>
+        <div class="risk-card risk-red">
+          <div class="risk-icon">💸</div>
+          <h3>Financial Ruin</h3>
+          <p>Drug addiction is expensive. People lose savings, take on debt, and may resort to crime to fund a habit. The financial consequences of addiction can take decades to recover from.</p>
+        </div>
+        <div class="risk-card risk-orange">
+          <div class="risk-icon">☠️</div>
+          <h3>Risk of Death</h3>
+          <p>Overdose can be fatal. Mixing drugs multiplies risk. Alcohol and tobacco alone kill millions every year globally. There is no completely "safe" level of misuse for any substance.</p>
+        </div>
+      </div>
+
+      <div class="stat-strip reveal">
+        <div class="stat-item">
+          <div class="stat-num">8M+</div>
+          <div class="stat-label">deaths per year linked to tobacco</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3M+</div>
+          <div class="stat-label">deaths per year linked to alcohol</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">600K</div>
+          <div class="stat-label">drug overdose deaths annually worldwide</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAIN & BODY -->
+  <section id="brain-body" class="section section-dark">
+    <div class="container">
+      <div class="section-label reveal">Neuroscience</div>
+      <h2 class="section-title reveal">How Drugs Affect the Brain &amp; Body</h2>
+      <p class="section-intro reveal">
+        Drugs work by interfering with the chemical communication system of the brain. Understanding this helps explain why drugs feel good initially — and why they cause lasting damage over time.
+      </p>
+
+      <div class="neuron-explainer reveal">
+        <h3>How Drug Addiction Works: The Dopamine Loop</h3>
+        <div class="dopamine-steps">
+          <div class="dopamine-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <strong>Normal state</strong>
+              <p>Neurons release dopamine (a "reward" chemical) when you do naturally pleasurable things like eating or exercise.</p>
+            </div>
+          </div>
+          <div class="step-arrow">→</div>
+          <div class="dopamine-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <strong>Drug use</strong>
+              <p>Many drugs flood the brain with 2–10× the normal dopamine level. The brain experiences an intense but artificial "high".</p>
+            </div>
+          </div>
+          <div class="step-arrow">→</div>
+          <div class="dopamine-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <strong>Tolerance builds</strong>
+              <p>The brain adapts by reducing its dopamine receptors. Natural pleasures feel dull. Only the drug feels rewarding.</p>
+            </div>
+          </div>
+          <div class="step-arrow">→</div>
+          <div class="dopamine-step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <strong>Addiction</strong>
+              <p>The person now <em>needs</em> the drug to feel normal. Quitting causes painful withdrawal. The cycle is very hard to break.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="body-systems reveal">
+        <h3>Effects on Body Systems</h3>
+        <div class="systems-grid">
+          <div class="system-card">
+            <div class="system-icon">🫀</div>
+            <h4>Heart &amp; Circulation</h4>
+            <p>Stimulants like cocaine raise heart rate and blood pressure dramatically, risking heart attack and stroke, even in teenagers.</p>
+          </div>
+          <div class="system-card">
+            <div class="system-icon">🫁</div>
+            <h4>Lungs &amp; Breathing</h4>
+            <p>Smoking destroys lung tissue over time. Opioids slow breathing — overdose can cause the user to simply stop breathing entirely.</p>
+          </div>
+          <div class="system-card">
+            <div class="system-icon">🫀</div>
+            <h4>Liver</h4>
+            <p>The liver processes toxins. Chronic alcohol use causes cirrhosis (scarring), liver failure, and cancer — often irreversible.</p>
+          </div>
+          <div class="system-card">
+            <div class="system-icon">🧬</div>
+            <h4>Nervous System</h4>
+            <p>Drugs disrupt neurotransmitter balance — altering mood, sensation, coordination, reflexes, and the ability to think clearly.</p>
+          </div>
+          <div class="system-card">
+            <div class="system-icon">💭</div>
+            <h4>Memory &amp; Learning</h4>
+            <p>Cannabis and alcohol impair the hippocampus — the brain's memory centre. Regular use in teenagers can cause permanent learning difficulties.</p>
+          </div>
+          <div class="system-card">
+            <div class="system-icon">🧠</div>
+            <h4>Decision-Making</h4>
+            <p>Drugs damage the prefrontal cortex — the part of the brain that controls judgement, impulse control, and decision-making ability.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE LEARNING -->
+  <section id="interactive" class="section section-light">
+    <div class="container">
+      <div class="section-label reveal">Explore &amp; Learn</div>
+      <h2 class="section-title reveal">Interactive Learning</h2>
+      <p class="section-intro reveal">Click on each region of the brain below to discover exactly how drugs affect that area.</p>
+
+      <div class="brain-explorer reveal">
+        <div class="brain-diagram-wrap">
+          <svg id="brainSVG" viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive brain diagram">
+            <!-- Outer brain shape -->
+            <ellipse cx="200" cy="170" rx="155" ry="130" fill="#1a4db5" opacity="0.12"/>
+
+            <!-- Frontal Lobe -->
+            <path id="lobe-frontal" class="brain-region" d="M120,80 Q160,50 240,55 Q280,60 295,100 Q285,130 260,140 Q220,150 180,145 Q150,138 130,115 Z"
+              fill="#1a4db5" fill-opacity="0.7" stroke="#4a90e2" stroke-width="2"/>
+            <text x="205" y="105" class="brain-label" text-anchor="middle">Frontal Lobe</text>
+
+            <!-- Parietal Lobe -->
+            <path id="lobe-parietal" class="brain-region" d="M260,140 Q295,100 310,140 Q320,175 305,210 Q280,220 255,205 Q240,185 245,165 Z"
+              fill="#2a9d5c" fill-opacity="0.7" stroke="#4ecb8c" stroke-width="2"/>
+            <text x="286" y="183" class="brain-label" text-anchor="middle">Parietal</text>
+
+            <!-- Occipital Lobe -->
+            <path id="lobe-occipital" class="brain-region" d="M180,250 Q215,265 250,258 Q275,240 275,215 Q250,220 220,225 Q195,230 175,235 Z"
+              fill="#9b59b6" fill-opacity="0.7" stroke="#c39bd3" stroke-width="2"/>
+            <text x="225" y="248" class="brain-label" text-anchor="middle">Occipital</text>
+
+            <!-- Temporal Lobe -->
+            <path id="lobe-temporal" class="brain-region" d="M130,155 Q155,165 175,185 Q185,210 175,235 Q150,235 125,215 Q105,195 105,170 Z"
+              fill="#e67e22" fill-opacity="0.7" stroke="#f0a05a" stroke-width="2"/>
+            <text x="145" y="200" class="brain-label" text-anchor="middle">Temporal</text>
+
+            <!-- Brainstem -->
+            <path id="lobe-brainstem" class="brain-region" d="M185,250 Q200,270 215,285 Q210,305 200,310 Q190,305 185,285 Q180,270 185,250 Z"
+              fill="#e74c3c" fill-opacity="0.8" stroke="#f1948a" stroke-width="2"/>
+            <text x="200" y="295" class="brain-label" text-anchor="middle" style="font-size:9px">Brainstem</text>
+
+            <!-- Cerebellum -->
+            <path id="lobe-cerebellum" class="brain-region" d="M215,255 Q255,255 275,245 Q285,265 275,285 Q255,295 230,288 Q215,278 215,265 Z"
+              fill="#1abc9c" fill-opacity="0.7" stroke="#76d7c4" stroke-width="2"/>
+            <text x="248" y="278" class="brain-label" text-anchor="middle" style="font-size:9px">Cerebellum</text>
+
+            <!-- Reward Centre (Nucleus Accumbens) -->
+            <circle id="lobe-reward" class="brain-region" cx="195" cy="195" r="25"
+              fill="#e74c3c" fill-opacity="0.85" stroke="#ff7675" stroke-width="2.5"/>
+            <text x="195" y="191" class="brain-label" text-anchor="middle" style="font-size:9px">Reward</text>
+            <text x="195" y="202" class="brain-label" text-anchor="middle" style="font-size:9px">Centre</text>
+
+            <!-- Click hints -->
+            <text x="200" y="345" text-anchor="middle" style="fill:#64748b;font-size:11px;font-family:'Source Sans 3',sans-serif">Click any region to learn more</text>
+          </svg>
+        </div>
+
+        <div class="brain-info-panel" id="brainInfoPanel">
+          <div class="brain-info-default">
+            <div class="brain-info-icon">🧠</div>
+            <h3>Select a Brain Region</h3>
+            <p>Click on any highlighted area of the brain diagram to discover how drugs affect that specific region and what symptoms or behaviours result.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="drug-comparison reveal">
+        <h3>Medical Use vs. Drug Misuse</h3>
+        <div class="comparison-table">
+          <div class="comp-header">
+            <div class="comp-col comp-col-label">Substance</div>
+            <div class="comp-col comp-col-good">✅ Medical Use</div>
+            <div class="comp-col comp-col-bad">⚠️ Misuse Risk</div>
+          </div>
+          <div class="comp-row">
+            <div class="comp-col comp-col-label">Morphine</div>
+            <div class="comp-col comp-col-good">Severe post-surgical pain relief</div>
+            <div class="comp-col comp-col-bad">Leads to opioid addiction; respiratory depression</div>
+          </div>
+          <div class="comp-row">
+            <div class="comp-col comp-col-label">Codeine</div>
+            <div class="comp-col comp-col-good">Mild-to-moderate pain; cough relief</div>
+            <div class="comp-col comp-col-bad">Dependency; liver damage when combined with other drugs</div>
+          </div>
+          <div class="comp-row">
+            <div class="comp-col comp-col-label">Diazepam</div>
+            <div class="comp-col comp-col-good">Anxiety, epilepsy, muscle spasm treatment</div>
+            <div class="comp-col comp-col-bad">Sedation, memory loss, serious dependency</div>
+          </div>
+          <div class="comp-row">
+            <div class="comp-col comp-col-label">Alcohol</div>
+            <div class="comp-col comp-col-good">Antiseptic in some medical applications</div>
+            <div class="comp-col comp-col-bad">Liver failure, addiction, road deaths, cancer</div>
+          </div>
+          <div class="comp-row">
+            <div class="comp-col comp-col-label">Cannabis</div>
+            <div class="comp-col comp-col-good">Some medical pain/nausea applications (carefully controlled)</div>
+            <div class="comp-col comp-col-bad">Psychosis, memory damage, dependency, illegal in most countries</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section id="video" class="section section-dark">
+    <div class="container">
+      <div class="section-label reveal">Watch &amp; Learn</div>
+      <h2 class="section-title reveal">Drugs &amp; The Brain</h2>
+      <p class="section-intro reveal">Watch this educational video to understand in detail how different drugs interact with the brain's chemistry and reward pathways. Take notes as you watch — the quiz ahead covers these topics.</p>
+      <div class="video-container reveal">
+        <div class="video-wrapper">
+          <iframe
+            width="560" height="315"
+            src="https://www.youtube.com/embed/WXbttnDkp7E?si=dPPFwh1Ds3FjPMQH"
+            title="YouTube video player — How Drugs Affect the Brain"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-caption">
+          <strong>As you watch, consider:</strong> What is the difference between proper medical use of a drug and misuse? Are some drugs always harmful? How does addiction develop in the brain?
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="section section-light">
+    <div class="container">
+      <div class="section-label reveal">Test Your Knowledge</div>
+      <h2 class="section-title reveal">True or False Quiz</h2>
+      <p class="section-intro reveal">Answer each question carefully. After each response you will receive immediate feedback explaining why the answer is correct.</p>
+
+      <div class="quiz-container reveal" id="quizContainer">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quizProgressFill"></div>
+        </div>
+        <div class="quiz-status">
+          <span id="quizQuestionNum">Question 1 of 10</span>
+          <span id="quizScore">Score: 0</span>
+        </div>
+
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-question" id="quizQuestion">Loading...</div>
+          <div class="quiz-buttons">
+            <button class="quiz-btn quiz-btn-true" id="btnTrue" onclick="submitAnswer(true)">✓ True</button>
+            <button class="quiz-btn quiz-btn-false" id="btnFalse" onclick="submitAnswer(false)">✗ False</button>
+          </div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <button class="quiz-next-btn" id="nextBtn" onclick="nextQuestion()" style="display:none">Next Question →</button>
+        </div>
+
+        <div class="quiz-results" id="quizResults" style="display:none">
+          <div class="results-icon" id="resultsIcon">🎓</div>
+          <h3 id="resultsTitle">Quiz Complete!</h3>
+          <div class="results-score" id="resultsScore"></div>
+          <div class="results-message" id="resultsMessage"></div>
+          <button class="quiz-restart-btn" onclick="restartQuiz()">↺ Restart Quiz</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCLUSION -->
+  <section id="conclusion" class="section section-dark conclusion-section">
+    <div class="container">
+      <div class="section-label reveal">Summary</div>
+      <h2 class="section-title reveal">Conclusion</h2>
+
+      <div class="conclusion-grid reveal">
+        <div class="conclusion-main">
+          <p class="conclusion-lead">Drugs are chemical substances that change the way the body functions. They are not simply "good" or "bad" — context, supervision, and choice determine their impact.</p>
+          <p>Medical drugs, when used correctly under professional guidance, are among humanity's greatest achievements. They have saved billions of lives, relieved immeasurable suffering, and transformed what it means to be ill.</p>
+          <p>But the misuse of drugs — whether prescription, recreational, or illegal — is one of the most serious public health challenges facing our world. Addiction is a medical condition, not a moral failure, but the choices we make today shape the trajectory of our health for decades to come.</p>
+          <p>The most important thing you can take away from this lesson is the value of <strong>critical thinking</strong>. When faced with pressure to try drugs, ask: What are the actual risks? What are the legal consequences? Who is trying to benefit from this situation?</p>
+
+          <div class="takeaways">
+            <h3>Key Takeaways</h3>
+            <div class="takeaway-list">
+              <div class="takeaway-item">
+                <span class="takeaway-check">✓</span>
+                <span>Not all drugs are harmful — medical drugs save millions of lives</span>
+              </div>
+              <div class="takeaway-item">
+                <span class="takeaway-check">✓</span>
+                <span>Drug misuse causes serious physical, mental, social, and legal damage</span>
+              </div>
+              <div class="takeaway-item">
+                <span class="takeaway-check">✓</span>
+                <span>Addiction rewires the brain — it is a medical condition, not a personal weakness</span>
+              </div>
+              <div class="takeaway-item">
+                <span class="takeaway-check">✓</span>
+                <span>Alcohol and tobacco kill far more people than most illegal drugs combined</span>
+              </div>
+              <div class="takeaway-item">
+                <span class="takeaway-check">✓</span>
+                <span>Knowledge, reflection, and courage are your best protection</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="conclusion-panel">
+          <div class="powiis-values">
+            <h3>POWIIS Values in Action</h3>
+            <div class="value-item">
+              <div class="value-name">Reflection</div>
+              <p>Think carefully about the information you've learned today. How does it change your perspective?</p>
+            </div>
+            <div class="value-item">
+              <div class="value-name">Balance</div>
+              <p>Understand that not everything is black and white — context and knowledge help us make balanced decisions.</p>
+            </div>
+            <div class="value-item">
+              <div class="value-name">Wisdom</div>
+              <p>Use evidence and critical thinking rather than peer pressure or assumption to make decisions.</p>
+            </div>
+            <div class="value-item">
+              <div class="value-name">Courage</div>
+              <p>It takes courage to say no, to seek help, or to support a friend who is struggling.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="final-message reveal">
+        <p class="final-quote">"The choices you make today about your health are an investment in who you will become tomorrow."</p>
+        <p class="final-credit">Year 9 Health &amp; Wellbeing — POWIIS Balik Pulau — Term 2, Lesson 5</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">⬡ Health Ed</div>
+      <div class="footer-text">Educational resource for Year 9 students. For educational awareness purposes only.</div>
+      <div class="footer-nav">
+        <a href="#home">Home</a>
+        <a href="#what-are-drugs">What Are Drugs?</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#conclusion">Conclusion</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+/* ========================================
+   DRUGS EDUCATION WEBSITE — script.js
+   Interactive Quiz, Brain Diagram, Scroll Reveals
+======================================== */
+
+// ========================================
+// SCROLL REVEAL
+// ========================================
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, i * 60);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ========================================
+// ACTIVE NAV LINK ON SCROLL
+// ========================================
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(s => navObserver.observe(s));
+
+// ========================================
+// MOBILE NAV TOGGLE
+// ========================================
+const navToggle = document.getElementById('navToggle');
+const navLinksList = document.getElementById('navLinks');
+
+navToggle.addEventListener('click', () => {
+  navLinksList.classList.toggle('open');
+});
+
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinksList.classList.remove('open');
+  });
+});
+
+// ========================================
+// BRAIN DIAGRAM — INTERACTIVE REGIONS
+// ========================================
+const brainData = {
+  'lobe-frontal': {
+    icon: '🧠',
+    name: 'Frontal Lobe',
+    tag: 'Decision-Making & Impulse Control',
+    description: 'The frontal lobe is the seat of rational thinking — it controls personality, decision-making, planning, and impulse control. This is what makes us human: the ability to think before we act.',
+    effects: [
+      'Stimulants (cocaine, meth) cause extreme impulsivity and poor judgement',
+      'Alcohol weakens inhibitions — users make decisions they would never make sober',
+      'Long-term drug use permanently damages frontal lobe structure',
+      'Teenagers are especially vulnerable because the frontal lobe is still developing until age 25'
+    ]
+  },
+  'lobe-parietal': {
+    icon: '🎯',
+    name: 'Parietal Lobe',
+    tag: 'Sensation & Spatial Awareness',
+    description: 'The parietal lobe processes sensory information from the body — touch, temperature, pain, and spatial awareness. It helps us understand where we are and what we feel.',
+    effects: [
+      'Opioids (heroin, morphine) block pain signals processed here',
+      'Hallucinogens distort sensory perception — causing "touching" sounds or "hearing" colours',
+      'Chronic drug use can reduce tactile sensitivity',
+      'Some drugs cause numbness or painful hypersensitivity during withdrawal'
+    ]
+  },
+  'lobe-occipital': {
+    icon: '👁️',
+    name: 'Occipital Lobe',
+    tag: 'Vision & Visual Processing',
+    description: 'The occipital lobe processes all visual information. It translates what the eyes see into the images we perceive.',
+    effects: [
+      'LSD and magic mushrooms cause vivid, distorted visual hallucinations here',
+      'Cannabis can cause visual distortions and altered depth perception',
+      'Heavy alcohol use permanently damages this region, causing vision problems',
+      'Stimulant withdrawal can cause visual disturbances and sensitivity to light'
+    ]
+  },
+  'lobe-temporal': {
+    icon: '🎵',
+    name: 'Temporal Lobe',
+    tag: 'Memory, Language & Emotion',
+    description: 'The temporal lobe is critical for memory formation and storage, language understanding, and processing emotions. The hippocampus (memory centre) is located here.',
+    effects: [
+      'Cannabis heavily disrupts the hippocampus — causing short-term memory loss',
+      'Alcohol blackouts occur when the hippocampus is too impaired to form memories',
+      'Regular cannabis use in teenagers can cause permanent memory deficits',
+      'Ecstasy (MDMA) damages serotonin-producing cells in this region'
+    ]
+  },
+  'lobe-brainstem': {
+    icon: '⚠️',
+    name: 'Brainstem',
+    tag: 'CRITICAL: Breathing & Heart Rate',
+    description: 'The brainstem controls the most fundamental life functions — breathing, heart rate, blood pressure, and consciousness. Without it, death is immediate. This is why drug overdose is so dangerous.',
+    effects: [
+      'Opioid overdose suppresses brainstem breathing centres — the person stops breathing',
+      'Depressants (alcohol, benzodiazepines) slow breathing dangerously when combined',
+      'Cocaine and stimulants can trigger life-threatening heart arrhythmia',
+      'Loss of consciousness (alcohol blackout) signals dangerous brainstem depression'
+    ]
+  },
+  'lobe-cerebellum': {
+    icon: '🏃',
+    name: 'Cerebellum',
+    tag: 'Balance, Coordination & Movement',
+    description: 'The cerebellum fine-tunes movement and maintains balance. It is why we can walk, write, and perform complex physical tasks smoothly without conscious effort.',
+    effects: [
+      'Alcohol dramatically impairs the cerebellum — causing stumbling and slurred speech',
+      'Field sobriety tests (walking in a straight line) directly test cerebellar function',
+      'Benzodiazepines impair coordination, causing dangerous falls in older users',
+      'Long-term alcoholism causes permanent cerebellar damage and coordination loss'
+    ]
+  },
+  'lobe-reward': {
+    icon: '🎯',
+    name: 'Reward Centre (Nucleus Accumbens)',
+    tag: 'The Core of Addiction',
+    description: 'This small but crucial region is the heart of the brain\'s reward system. It releases dopamine — the "feel-good" chemical — in response to pleasurable activities. It is the primary target of virtually every addictive drug.',
+    effects: [
+      'All addictive drugs hijack this region, releasing 2–10× normal dopamine levels',
+      'The brain adapts by reducing dopamine receptors — natural pleasures feel dull',
+      'Over time, the only thing that produces reward is the drug itself',
+      'This is the biological mechanism behind addiction — it is not a lack of willpower'
+    ]
+  }
+};
+
+document.querySelectorAll('.brain-region').forEach(region => {
+  region.addEventListener('click', () => {
+    const id = region.id;
+    const data = brainData[id];
+    if (!data) return;
+
+    // Clear active states
+    document.querySelectorAll('.brain-region').forEach(r => r.classList.remove('active'));
+    region.classList.add('active');
+
+    const panel = document.getElementById('brainInfoPanel');
+    panel.innerHTML = `
+      <div class="brain-info-content">
+        <div class="brain-info-header">
+          <div class="brain-info-header-icon">${data.icon}</div>
+          <div>
+            <h3>${data.name}</h3>
+            <div class="brain-region-tag">${data.tag}</div>
+          </div>
+        </div>
+        <div class="brain-info-body">
+          <p>${data.description}</p>
+          <div class="brain-drug-effects">
+            <strong>⚠️ Drug Effects on This Region</strong>
+            <ul>
+              ${data.effects.map(e => `<li>${e}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+});
+
+// ========================================
+// QUIZ — TRUE OR FALSE
+// ========================================
+const quizData = [
+  {
+    question: "All drugs are harmful.",
+    answer: false,
+    explanation: "FALSE. Many drugs are extremely beneficial when used correctly. Medical drugs like paracetamol, insulin, antibiotics, and anaesthetics save millions of lives every year. The harm lies in misuse, not in the substance itself."
+  },
+  {
+    question: "All drugs are illegal.",
+    answer: false,
+    explanation: "FALSE. Many drugs are completely legal and prescribed by doctors. Paracetamol, ibuprofen, insulin, morphine, and diazepam are all legal medical drugs. Even caffeine (in coffee and tea) and alcohol are legal drugs available to adults."
+  },
+  {
+    question: "Drugs are chemical substances which change the way the body functions.",
+    answer: true,
+    explanation: "TRUE. By definition, a drug is any substance that causes a physiological effect when introduced into the body — meaning it changes the way the body or brain works in a measurable way."
+  },
+  {
+    question: "Hallucinogens are drugs which change what a person sees and hears.",
+    answer: true,
+    explanation: "TRUE. Hallucinogens (such as LSD and magic mushrooms) distort sensory perception — causing a person to see, hear, or feel things that are not real. These experiences are called hallucinations."
+  },
+  {
+    question: "Depressants slow down the workings of the brain.",
+    answer: true,
+    explanation: "TRUE. Depressants slow the central nervous system — reducing brain activity, slowing breathing, lowering heart rate, and impairing coordination and judgement. Alcohol, benzodiazepines, and opioids are all depressants."
+  },
+  {
+    question: "Alcohol is a depressant, so it makes you feel sad and tired.",
+    answer: false,
+    explanation: "FALSE (trick question). Alcohol IS a depressant, but depressants don't necessarily make you feel sad — 'depressant' refers to slowing the nervous system, not mood. Initially, alcohol lowers inhibitions and can make people feel relaxed or euphoric, while still slowing brain function."
+  },
+  {
+    question: "Prescription drugs are always safe, even if taken by someone they weren't prescribed to.",
+    answer: false,
+    explanation: "FALSE. Prescription drugs are only safe when used as directed by a doctor for the correct person and condition. Taking someone else's prescription can cause dangerous side effects, allergic reactions, or overdose."
+  },
+  {
+    question: "Cannabis is a drug that can cause mental illness in some people.",
+    answer: true,
+    explanation: "TRUE. Research has established that cannabis use — particularly heavy, long-term use or use in adolescence — significantly increases the risk of psychosis and schizophrenia in vulnerable individuals."
+  },
+  {
+    question: "Nicotine is the drug found in tobacco and cigarettes.",
+    answer: true,
+    explanation: "TRUE. Nicotine is the highly addictive drug in tobacco. It is a stimulant that affects the brain's reward system. It is the reason people become dependent on cigarettes, even though nicotine itself is not the main cause of smoking-related diseases."
+  },
+  {
+    question: "Alcohol and tobacco cause more deaths globally than all illegal drugs combined.",
+    answer: true,
+    explanation: "TRUE. Tobacco kills over 8 million people annually and alcohol over 3 million — far more than all illegal drug deaths combined. This is partly due to their legal status and widespread availability."
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function updateProgress() {
+  const progress = (currentQuestion / quizData.length) * 100;
+  document.getElementById('quizProgressFill').style.width = `${progress}%`;
+  document.getElementById('quizQuestionNum').textContent = `Question ${currentQuestion + 1} of ${quizData.length}`;
+  document.getElementById('quizScore').textContent = `Score: ${score}`;
+}
+
+function loadQuestion() {
+  if (currentQuestion >= quizData.length) {
+    showResults();
+    return;
+  }
+
+  answered = false;
+  const q = quizData[currentQuestion];
+
+  document.getElementById('quizQuestion').textContent = q.question;
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizFeedback').innerHTML = '';
+  document.getElementById('nextBtn').style.display = 'none';
+
+  const btnTrue = document.getElementById('btnTrue');
+  const btnFalse = document.getElementById('btnFalse');
+
+  btnTrue.disabled = false;
+  btnFalse.disabled = false;
+  btnTrue.className = 'quiz-btn quiz-btn-true';
+  btnFalse.className = 'quiz-btn quiz-btn-false';
+
+  updateProgress();
+}
+
+function submitAnswer(userAnswer) {
+  if (answered) return;
+  answered = true;
+
+  const q = quizData[currentQuestion];
+  const correct = userAnswer === q.answer;
+
+  const feedback = document.getElementById('quizFeedback');
+  const btnTrue = document.getElementById('btnTrue');
+  const btnFalse = document.getElementById('btnFalse');
+
+  btnTrue.disabled = true;
+  btnFalse.disabled = true;
+
+  if (userAnswer === true) {
+    btnTrue.className = correct ? 'quiz-btn quiz-btn-true selected-correct' : 'quiz-btn quiz-btn-true selected-incorrect';
+  } else {
+    btnFalse.className = correct ? 'quiz-btn quiz-btn-false selected-correct' : 'quiz-btn quiz-btn-false selected-incorrect';
+  }
+
+  // Show what the correct answer was
+  if (!correct) {
+    if (q.answer === true) {
+      btnTrue.className = 'quiz-btn quiz-btn-true selected-correct';
+    } else {
+      btnFalse.className = 'quiz-btn quiz-btn-false selected-correct';
+    }
+  }
+
+  if (correct) {
+    score++;
+    feedback.className = 'quiz-feedback correct';
+    feedback.innerHTML = `<strong>✓ Correct!</strong> ${q.explanation}`;
+  } else {
+    feedback.className = 'quiz-feedback incorrect';
+    feedback.innerHTML = `<strong>✗ Incorrect.</strong> ${q.explanation}`;
+  }
+
+  document.getElementById('nextBtn').style.display = 'block';
+  updateProgress();
+}
+
+function nextQuestion() {
+  currentQuestion++;
+  loadQuestion();
+}
+
+function showResults() {
+  document.getElementById('quizCard').style.display = 'none';
+  const results = document.getElementById('quizResults');
+  results.style.display = 'block';
+
+  const percentage = Math.round((score / quizData.length) * 100);
+  const scoreText = `${score} / ${quizData.length}`;
+
+  document.getElementById('resultsScore').textContent = scoreText;
+
+  let icon, title, message;
+
+  if (percentage >= 90) {
+    icon = '🏆';
+    title = 'Outstanding!';
+    message = `You scored ${percentage}%. You have an excellent understanding of drugs, their uses, and their risks. Keep applying this knowledge to make informed, healthy choices.`;
+  } else if (percentage >= 70) {
+    icon = '🎓';
+    title = 'Well Done!';
+    message = `You scored ${percentage}%. You have a solid understanding of the topic. Review the sections on any questions you missed to strengthen your knowledge.`;
+  } else if (percentage >= 50) {
+    icon = '📚';
+    title = 'Good Effort';
+    message = `You scored ${percentage}%. You have some understanding, but there are important areas to review. Read through the Brain & Body and Disadvantages sections again carefully.`;
+  } else {
+    icon = '💪';
+    title = 'Keep Learning';
+    message = `You scored ${percentage}%. This is a complex topic — don't be discouraged. Review the full website carefully and try the quiz again. Learning about these risks is important.`;
+  }
+
+  document.getElementById('resultsIcon').textContent = icon;
+  document.getElementById('resultsTitle').textContent = title;
+  document.getElementById('resultsMessage').textContent = message;
+
+  document.getElementById('quizProgressFill').style.width = '100%';
+}
+
+function restartQuiz() {
+  currentQuestion = 0;
+  score = 0;
+  answered = false;
+
+  document.getElementById('quizCard').style.display = 'block';
+  document.getElementById('quizResults').style.display = 'none';
+
+  loadQuestion();
+}
+
+// Initialise quiz on page load
+document.addEventListener('DOMContentLoaded', () => {
+  loadQuestion();
+});
+
+// ========================================
+// NAVBAR SCROLL EFFECT
+// ========================================
+window.addEventListener('scroll', () => {
+  const navbar = document.getElementById('navbar');
+  if (window.scrollY > 30) {
+    navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.35)';
+  } else {
+    navbar.style.boxShadow = 'none';
+  }
+}, { passive: true });
+
+</script>
+</body>
+</html>
